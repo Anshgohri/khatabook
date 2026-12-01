@@ -42,8 +42,12 @@ class InvoiceController extends Controller
 
         $sale->loadMissing(['customer', 'items.product', 'user']);
 
-        $logoPath = public_path('dashboard-assets/images/ak-emblem.png');
-        $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath)) : null;
+        $logoPath = public_path('dashboard-assets/images/sb-monogram.jpg');
+        if (! file_exists($logoPath)) {
+            $logoPath = public_path('dashboard-assets/images/sb-monogram.png');
+        }
+        $mime = str_ends_with($logoPath, '.png') ? 'image/png' : 'image/jpeg';
+        $logoBase64 = file_exists($logoPath) ? 'data:'.$mime.';base64,'.base64_encode(file_get_contents($logoPath)) : null;
 
         $storeDetails = Setting::getStoreDetails();
 
@@ -70,8 +74,12 @@ class InvoiceController extends Controller
 
         $sale->loadMissing(['customer', 'items.product', 'user']);
 
-        $logoPath = public_path('dashboard-assets/images/ak-emblem.png');
-        $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath)) : null;
+        $logoPath = public_path('dashboard-assets/images/sb-monogram.jpg');
+        if (! file_exists($logoPath)) {
+            $logoPath = public_path('dashboard-assets/images/sb-monogram.png');
+        }
+        $mime = str_ends_with($logoPath, '.png') ? 'image/png' : 'image/jpeg';
+        $logoBase64 = file_exists($logoPath) ? 'data:'.$mime.';base64,'.base64_encode(file_get_contents($logoPath)) : null;
 
         $storeDetails = Setting::getStoreDetails();
 

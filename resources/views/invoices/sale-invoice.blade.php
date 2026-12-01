@@ -37,16 +37,18 @@
             border-collapse: collapse;
         }
         .brand-logo-img {
-            height: 56px;
+            height: 46px;
+            width: auto;
             vertical-align: middle;
+            display: inline-block;
         }
         .brand-title-text {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: bold;
             color: #0f172a;
             display: inline-block;
             vertical-align: middle;
-            margin-left: 6px;
+            margin-left: 8px;
             letter-spacing: -0.5px;
         }
         .store-address-block {
@@ -182,7 +184,7 @@
             <td style="width: 65%; vertical-align: top;">
                 <div>
                     @if (!empty($logoBase64))
-                        <img src="{{ $logoBase64 }}" class="brand-logo-img" alt="AK Logo">
+                        <img src="{{ $logoBase64 }}" class="brand-logo-img" alt="SB Logo">
                     @endif
                     <span class="brand-title-text">{{ $storeName }}</span>
                 </div>

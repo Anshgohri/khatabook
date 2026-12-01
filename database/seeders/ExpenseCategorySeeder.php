@@ -18,7 +18,7 @@ class ExpenseCategorySeeder extends Seeder
                 'icon'        => '📦',
                 'color'       => 'amber',
                 'type'        => 'business',
-                'description' => 'Purchase of raw materials like Baans, Fatta, bamboo, etc.',
+                'description' => 'Purchase of raw materials like Bans, Fatta, bamboo, etc.',
             ],
             [
                 'name'        => 'Labor / Wages',

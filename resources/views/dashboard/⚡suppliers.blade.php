@@ -682,7 +682,7 @@ new #[Title('Suppliers')] class extends Component {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
             <flux:heading size="xl">{{ __('Raw Material Suppliers') }}</flux:heading>
-            <flux:text class="mt-1">{{ __('Manage raw material vendors (e.g. Raja Assam for Baans, Suraj for Fatta), purchases, and balance ledgers.') }}</flux:text>
+            <flux:text class="mt-1">{{ __('Manage raw material vendors (e.g. Raja Assam for Bans, Suraj for Fatta), purchases, and balance ledgers.') }}</flux:text>
         </div>
 
         <div class="flex items-center gap-2">

@@ -288,7 +288,7 @@ new #[Title('Supplier Form')] class extends Component {
                 <flux:input wire:model="phone" :label="__('Phone Number')" placeholder="e.g. 9876543210" />
 
                 <flux:input wire:model="location" :label="__('Location / City')" placeholder="e.g. Assam, Siliguri" />
-                <flux:input wire:model="material_supplied" :label="__('Material Supplied')" placeholder="e.g. Baans (Bamboo), Fatta, Screws" />
+                <flux:input wire:model="material_supplied" :label="__('Material Supplied')" placeholder="e.g. Bans (Bamboo), Fatta, Screws" />
 
                 @if (! $this->editingSupplierId)
                     <div class="sm:col-span-2">

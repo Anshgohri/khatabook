@@ -281,7 +281,7 @@ new #[Title('Supplier Transaction Form')] class extends Component {
                             <flux:badge color="orange" size="xs">{{ __('Increases Debt (+)') }}</flux:badge>
                         </div>
                         <span class="text-xs text-zinc-500 dark:text-zinc-400">
-                            {{ __('Bought raw material (e.g. Baans, Fatta). Increases balance owed to supplier.') }}
+                            {{ __('Bought raw material (e.g. Bans, Fatta). Increases balance owed to supplier.') }}
                         </span>
                         <input type="radio" wire:model.live="type" value="raw_material_purchase" class="sr-only">
                     </label>
@@ -321,7 +321,7 @@ new #[Title('Supplier Transaction Form')] class extends Component {
 
             <!-- Notes / Item Details -->
             <div>
-                <flux:textarea wire:model="payment_notes" :label="__('Notes / Item Details')" placeholder="{{ $this->type === 'raw_material_purchase' ? 'e.g. 200 Baans purchased, Truck #UP14-AB-1234' : 'e.g. Part payment transferred via Google Pay' }}" rows="3" />
+                <flux:textarea wire:model="payment_notes" :label="__('Notes / Item Details')" placeholder="{{ $this->type === 'raw_material_purchase' ? 'e.g. 200 Bans purchased, Truck #UP14-AB-1234' : 'e.g. Part payment transferred via Google Pay' }}" rows="3" />
             </div>
 
             <!-- Bill / Receipt Upload -->

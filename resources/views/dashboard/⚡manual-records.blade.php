@@ -977,7 +977,7 @@ new #[Title('Manual Records & Daily Dues')] class extends Component {
                 <!-- Party Name & Phone -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <flux:input wire:model="partyName" :label="__('Party / Receiver Name')" :placeholder="__('e.g. Raja Assam Baans, Ramesh Financier, Daily Tea')" />
+                        <flux:input wire:model="partyName" :label="__('Party / Receiver Name')" :placeholder="__('e.g. Raja Assam Bans, Ramesh Financier, Daily Tea')" />
                     </div>
                     <div>
                         <flux:input wire:model="partyPhone" :label="__('Phone Number (Optional)')" :placeholder="__('10-digit number')" />

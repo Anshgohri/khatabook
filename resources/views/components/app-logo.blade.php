@@ -10,7 +10,7 @@
     $linkHref = $href ?? (auth()->check() ? route('dashboard') : '/');
 @endphp
 
-<a href="{{ $linkHref }}" {{ $attributes->merge(['class' => 'inline-flex items-center shrink-0 min-w-0 group ' . $class]) }} style="display: inline-flex; align-items: center;" aria-label="SB Baans Store">
+<a href="{{ $linkHref }}" {{ $attributes->merge(['class' => 'inline-flex items-center shrink-0 min-w-0 group ' . $class]) }} style="display: inline-flex; align-items: center;" aria-label="SB Bans Store">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 120" style="height: {{ $height }}; width: auto; max-width: 100%; display: block;">
       <!-- Bamboo "SB" Monogram (Taller & Bold) -->
       <g stroke="#8FA876" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -33,7 +33,7 @@
         <path d="M 78 24 C 94 18 104 8 104 8 C 104 8 92 22 78 26 Z" fill="#8FA876" />
       </g>
 
-      <!-- Typography: BAANS STORE (Single text, bold, taller, tight word spacing) -->
+      <!-- Typography: BANS STORE (Single text, bold, taller, tight word spacing) -->
       <text 
         x="125" 
         y="78" 
@@ -41,6 +41,6 @@
         font-size="62" 
         font-weight="900" 
         fill="{{ $textColor }}" 
-        letter-spacing="-0.5">BAANS<tspan dx="10">STORE</tspan></text>
+        letter-spacing="-0.5">BANS<tspan dx="10">STORE</tspan></text>
     </svg>
 </a>

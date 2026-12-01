@@ -21,7 +21,7 @@ return new class extends Migration
         }
 
         $defaults = [
-            ['name' => 'Raw Materials',       'icon' => '📦', 'color' => 'amber',  'type' => 'business',   'description' => 'Purchase of raw materials like Baans, Fatta, bamboo, etc.'],
+            ['name' => 'Raw Materials',       'icon' => '📦', 'color' => 'amber',  'type' => 'business',   'description' => 'Purchase of raw materials like Bans, Fatta, bamboo, etc.'],
             ['name' => 'Labor / Wages',        'icon' => '👷', 'color' => 'indigo', 'type' => 'business',   'description' => 'Daily wages, piece-rate payments and labour charges.'],
             ['name' => 'Transport / Freight',  'icon' => '🚚', 'color' => 'sky',    'type' => 'business',   'description' => 'Freight, loading/unloading and vehicle transport costs.'],
             ['name' => 'Utilities / Power',    'icon' => '⚡', 'color' => 'rose',   'type' => 'business',   'description' => 'Electricity, water, fuel and utility bills.'],

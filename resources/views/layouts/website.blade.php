@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $storeDetails['storeName'] ?? 'Shashi Bala Baans Store' }}</title>
+    <title>{{ $storeDetails['storeName'] ?? 'Shahi Bala Bans Store' }}</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('website/media/favicon.png') }}">
@@ -373,7 +373,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="footer-left">
-                                        <p class="copyright">Copyright © {{ date('Y') }} {{ $storeDetails['storeName'] ?? 'Shashi Bala Baans Store' }}. Prop. {{ $storeDetails['storeProprietor'] ?? 'Ashok Kumar' }}</p>
+                                        <p class="copyright">Copyright © {{ date('Y') }} {{ $storeDetails['storeName'] ?? 'Shahi Bala Bans Store' }}. Prop. {{ $storeDetails['storeProprietor'] ?? 'Ashok Kumar' }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">

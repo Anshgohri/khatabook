@@ -2,8 +2,8 @@
     'class' => 'h-10 w-10',
 ])
 
-<div {{ $attributes->merge(['class' => 'inline-flex items-center justify-center shrink-0']) }}>
-  <svg class="{{ $class }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="max-height: 100%; width: auto;">
+<div {{ $attributes->merge(['class' => 'inline-flex items-center justify-center shrink-0 ' . $class]) }}>
+  <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="display: block;">
     <g stroke="#8FA876" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <line x1="72" y1="14" x2="72" y2="56" />
       <line x1="72" y1="64" x2="72" y2="106" />

@@ -68,7 +68,8 @@
             <div class="flex items-start justify-between">
                 <div>
                     <div class="flex items-center gap-2.5">
-                        <x-app-logo textColor="#0f172a" height="56px" />
+                        <x-app-logo-icon class="h-11 w-11" />
+                        <span class="text-2xl font-black text-slate-900 tracking-tight">{{ $storeName }}</span>
                     </div>
                     <div class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">
                         Prop. {{ $storeProprietor }} &bull; {{ $storeSubtitle }}<br>

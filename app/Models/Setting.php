@@ -52,15 +52,21 @@ class Setting extends Model
             $phoneString = static::get('store_phone', config('khatabook.store_phone', '9255523276 | 8950304888'));
             $phones = array_values(array_filter(array_map('trim', preg_split('/[,|]/', $phoneString))));
 
+            $storeName = static::get('store_name', config('khatabook.store_name', 'Shahi Bala Bans Store'));
+            $storeName = str_ireplace('baans', 'bans', $storeName);
+
+            $storeTerms = static::get('store_terms', config('khatabook.store_terms', "1. Goods once sold are strictly governed under timber yard standard policies.\n2. Raw bamboo poles & Ghodi trestles are checked before dispatch.\n3. Thank you for doing business with Shahi Bala Bans Store!"));
+            $storeTerms = str_ireplace('baans', 'bans', $storeTerms);
+
             return [
-                'storeName' => static::get('store_name', config('khatabook.store_name', 'Shashi Bala Baans Store')),
+                'storeName' => $storeName,
                 'storeProprietor' => static::get('store_proprietor', config('khatabook.store_proprietor', 'Ashok Kumar')),
                 'storeSubtitle' => static::get('store_subtitle', config('khatabook.store_subtitle', 'Direct Timber Merchant • Raw Bamboo, Ghodi, Chaali & Siddhi')),
                 'storeAddress' => static::get('store_address', config('khatabook.store_address', 'House No 2755, Opposite Gaushala Road, Janak Puri, Karnal, Haryana - 132001')),
                 'storePhone' => $phoneString,
                 'storePhonesArray' => count($phones) > 0 ? $phones : [$phoneString],
                 'storeEmail' => static::get('store_email', config('khatabook.store_email', 'anshgohri8950@gmail.com')),
-                'storeTerms' => static::get('store_terms', config('khatabook.store_terms', "1. Goods once sold are strictly governed under timber yard standard policies.\n2. Raw bamboo poles & Ghodi trestles are checked before dispatch.\n3. Thank you for doing business with Shashi Bala Baans Store!")),
+                'storeTerms' => $storeTerms,
                 'invoicePrefix' => static::get('invoice_prefix', config('khatabook.invoice_prefix', 'INV-')),
             ];
         });

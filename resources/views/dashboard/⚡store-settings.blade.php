@@ -131,13 +131,13 @@ new #[Title('Store Settings')] class extends Component {
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <flux:input wire:model="storeName" :label="__('Store Name')" placeholder="Shashi Bala Baans Store" required />
-                        <flux:input wire:model="storeProprietor" :label="__('Proprietor Name')" placeholder="Ashok Kumar" required />
+                        <flux:input wire:model.live.debounce.300ms="storeName" :label="__('Store Name')" placeholder="Shahi Bala Bans Store" required />
+                        <flux:input wire:model.live.debounce.300ms="storeProprietor" :label="__('Proprietor Name')" placeholder="Ashok Kumar" required />
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <flux:input wire:model="invoicePrefix" :label="__('Invoice Number Prefix')" placeholder="INV-" required />
-                        <flux:input wire:model="storeSubtitle" :label="__('Tagline / Subtitle')" placeholder="Direct Timber Merchant • Raw Bamboo, Ghodi, Chaali & Siddhi" />
+                        <flux:input wire:model.live.debounce.300ms="invoicePrefix" :label="__('Invoice Number Prefix')" placeholder="INV-" required />
+                        <flux:input wire:model.live.debounce.300ms="storeSubtitle" :label="__('Tagline / Subtitle')" placeholder="Direct Timber Merchant • Raw Bamboo, Ghodi, Chaali & Siddhi" />
                     </div>
                 </div>
 
@@ -148,11 +148,11 @@ new #[Title('Store Settings')] class extends Component {
                         <h3 class="font-extrabold text-base text-zinc-900 dark:text-zinc-100">{{ __('Contact Details & Address') }}</h3>
                     </div>
 
-                    <flux:textarea wire:model="storeAddress" :label="__('Physical Store Address')" placeholder="House No 2755, Opposite Gaushala Road, Janak Puri, Karnal, Haryana - 132001" rows="2" required />
+                    <flux:textarea wire:model.live.debounce.300ms="storeAddress" :label="__('Physical Store Address')" placeholder="House No 2755, Opposite Gaushala Road, Janak Puri, Karnal, Haryana - 132001" rows="2" required />
 
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <flux:input wire:model="storePhone" :label="__('Official Phone Numbers')" placeholder="9255523276 | 8950304888" required />
-                        <flux:input wire:model="storeEmail" :label="__('Official Email Address')" placeholder="anshgohri8950@gmail.com" type="email" required />
+                        <flux:input wire:model.live.debounce.300ms="storePhone" :label="__('Official Phone Numbers')" placeholder="9255523276 | 8950304888" required />
+                        <flux:input wire:model.live.debounce.300ms="storeEmail" :label="__('Official Email Address')" placeholder="anshgohri8950@gmail.com" type="email" required />
                     </div>
                 </div>
 
@@ -204,37 +204,47 @@ new #[Title('Store Settings')] class extends Component {
 
         <!-- Live Preview Card -->
         <div class="lg:col-span-1">
-            <div class="sticky top-6 bg-slate-950 text-white p-6 rounded-3xl border border-emerald-500/30 shadow-2xl flex flex-col gap-5">
+            <div class="sticky top-6 bg-slate-950 text-white p-6 rounded-3xl border border-slate-800 shadow-2xl flex flex-col gap-5">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                     <span class="text-xs font-black uppercase text-emerald-400 tracking-wider">👁️ Live Invoice Banner Preview</span>
                     <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">Live View</span>
                 </div>
 
-                <!-- Banner Preview Container -->
-                <div class="bg-emerald-950 text-white p-4 rounded-xl border border-emerald-800 flex flex-col gap-3 shadow-inner">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 shrink-0 bg-slate-900 rounded-lg border border-emerald-500 p-1 flex items-center justify-center">
-                            <x-app-logo-icon class="w-full h-full" />
+                <!-- Realistic Invoice Paper Header Preview (Matching Real Invoice) -->
+                <div class="bg-white text-slate-900 p-5 rounded-2xl border border-slate-200 shadow-lg flex flex-col gap-3 font-sans">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="{{ asset('dashboard-assets/images/sb-monogram.png') }}" class="h-11 w-11 object-contain shrink-0" alt="SB Emblem">
+                            <div>
+                                <h4 class="text-base font-black text-slate-900 tracking-tight leading-tight uppercase">
+                                    {{ $storeName ?: 'Shahi Bala Bans Store' }}
+                                </h4>
+                                <p class="text-[10px] font-bold text-slate-600 mt-0.5 leading-snug">
+                                    Prop. {{ $storeProprietor ?: 'Ashok Kumar' }} &bull; {{ $storeSubtitle ?: 'Direct Timber Merchant' }}
+                                </p>
+                            </div>
                         </div>
-                        <div class="overflow-hidden">
-                            <h4 class="text-sm font-black text-amber-300 truncate uppercase">
-                                {{ $storeName ?: 'Store Name' }}
-                            </h4>
-                            <p class="text-[10px] font-bold text-emerald-400 truncate uppercase">
-                                Prop. {{ $storeProprietor ?: 'Proprietor' }} • {{ $storeSubtitle ?: 'Store Subtitle' }}
-                            </p>
+
+                        <!-- Barcode Simulation -->
+                        <div class="text-right shrink-0">
+                            <div class="inline-flex h-6 items-center gap-0.5">
+                                <span class="w-0.5 h-6 bg-slate-900"></span><span class="w-1 h-6 bg-slate-900"></span><span class="w-0.5 h-6 bg-slate-900"></span>
+                                <span class="w-1.5 h-6 bg-slate-900"></span><span class="w-0.5 h-6 bg-slate-900"></span><span class="w-1 h-6 bg-slate-900"></span>
+                                <span class="w-0.5 h-6 bg-slate-900"></span><span class="w-1.5 h-6 bg-slate-900"></span><span class="w-0.5 h-6 bg-slate-900"></span>
+                            </div>
+                            <p class="text-[9px] font-extrabold text-slate-800 tracking-widest mt-0.5">{{ strtoupper($invoicePrefix) }}00015</p>
                         </div>
                     </div>
 
-                    <div class="text-[10px] text-slate-300 leading-tight space-y-1 border-t border-emerald-900/60 pt-2">
-                        <p class="truncate"><span class="text-slate-400">Address:</span> {{ $storeAddress }}</p>
-                        <p class="truncate"><span class="text-slate-400">Phone:</span> {{ $storePhone }}</p>
-                        <p class="truncate"><span class="text-slate-400">Email:</span> {{ $storeEmail }}</p>
+                    <div class="text-[10.5px] text-slate-600 leading-snug space-y-0.5 border-t border-slate-200 pt-2.5">
+                        <p class="truncate"><strong class="text-slate-800">Address:</strong> {{ $storeAddress }}</p>
+                        <p class="truncate"><strong class="text-slate-800">Phone:</strong> {{ $storePhone }}</p>
+                        <p class="truncate"><strong class="text-slate-800">Email:</strong> {{ $storeEmail }}</p>
                     </div>
 
-                    <div class="pt-2 border-t border-emerald-900/60 flex items-center justify-between text-[11px]">
-                        <span class="font-bold text-white">Sample Invoice:</span>
-                        <span class="font-extrabold text-emerald-400">{{ strtoupper($invoicePrefix) }}00015</span>
+                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                        <span class="font-semibold text-slate-500">Sample Invoice</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">PAID &bull; A4 READY</span>
                     </div>
                 </div>
 

@@ -161,7 +161,7 @@ new #[Title('Product Form')] class extends Component {
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                    <flux:input wire:model="name" :label="__('Product / Material Name')" placeholder="e.g. Baans 20ft or Bamboo Chair" required />
+                    <flux:input wire:model="name" :label="__('Product / Material Name')" placeholder="e.g. Bans 20ft or Bamboo Chair" required />
                 </div>
 
                 <div>
